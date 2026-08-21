@@ -6,11 +6,13 @@ public class PlayerInteraction : MonoBehaviour
     public Camera playerCamera;
     public float interactDistance = 3f;
 
+    //[SerializeField] private InputManager inputManager;
+
     private InputSystem_Actions input;
 
     private void Awake()
     {
-        input = new InputSystem_Actions();
+        input = InputManager.Instance.Actions;
 
         input.Player.Interact.performed += ctx => TryInteract();
     }

@@ -9,6 +9,8 @@ public class PlayerMovement : MonoBehaviour
     public float jumpHeight = 1.2f;
     public float gravity = -20f;
 
+    //[SerializeField] private InputManager inputManager;
+
     private CharacterController controller;
     private InputSystem_Actions input;
 
@@ -19,7 +21,7 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
 
-        input = new InputSystem_Actions();
+        input = InputManager.Instance.Actions;
 
         input.Player.Move.performed += ctx => moveInput = ctx.ReadValue<Vector2>();
         input.Player.Move.canceled += ctx => moveInput = Vector2.zero;

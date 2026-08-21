@@ -26,4 +26,9 @@ public class GameManager : MonoBehaviour
             Debug.Log("Все детали собраны!");
         }
     }
+
+    public bool HasAllParts()
+    {
+        return collectedParts >= requiredParts;
+    }
 }

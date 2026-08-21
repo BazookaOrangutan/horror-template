@@ -3,15 +3,21 @@ using UnityEngine.InputSystem;
 
 public class MouseLook : MonoBehaviour
 {
-    public Transform playerBody;
-    public float sensitivity = 0.15f;
+    [SerializeField]
+    private Transform playerBody;
 
-    private InputSystem_Actions input;
+    [SerializeField]
+    private float sensitivity = 0.15f;
+
+    //[SerializeField]
+    //private InputManager inputManager;
+    
     private float xRotation;
+    private InputSystem_Actions input;
 
     void Awake()
     {
-        input = new InputSystem_Actions();
+        input = InputManager.Instance.Actions;
     }
 
     void OnEnable()
